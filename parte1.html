@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="parte1.css">
+    <title>Nossos 6 Meses ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+
+    <div class="container">
+        <h1>6 Meses com Você</h1>
+        <p class="intro">Cada segundo ao seu lado é um presente.</p>
+
+        <div class="timer-container">
+            <div class="timer-box"><span id="days">0</span><small>Dias</small></div>
+            <div class="timer-box"><span id="hours">0</span><small>Horas</small></div>
+            <div class="timer-box"><span id="minutes">0</span><small>Min</small></div>
+            <div class="timer-box"><span id="seconds">0</span><small>Seg</small></div>
+        </div>
+
+        <div class="message">
+            "Seis meses atrás, minha vida ganhou uma nova cor. <br>
+            Obrigado por ser minha melhor companhia, meu porto seguro e meu amor. <br>
+            Que venham muitos outros semestres!"
+        </div>
+    </div>
+
+    <script>
+        // --- COLOQUE A DATA DO INÍCIO DO NAMORO AQUI ---
+        // Formato: Ano, Mês (0-11), Dia, Hora, Minuto
+        const startDate = new Date(2025, 8, 9, 20, 0, 0); // Ex: 9 de Set de 2025 às 20h
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('minutes').innerText = minutes;
+            document.getElementById('seconds').innerText = seconds;
+        }
+
+        // Corações flutuantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(updateTimer, 1000);
+        setInterval(createHeart, 300);
+        updateTimer();
+    </script>
+</body>
+</html>
